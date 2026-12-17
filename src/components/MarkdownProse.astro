@@ -1,7 +1,8 @@
 <style is:global>
   .prose {
     max-width: 74ch;
-    font-size: 0.92rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
     color: var(--text);
   }
 
@@ -11,7 +12,21 @@
 
   .prose h2,
   .prose h3 {
-    margin-top: 1.1rem;
+    margin-top: 1.5rem;
+  }
+
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.45rem;
+  }
+
+  .prose p,
+  .prose li {
+    color: var(--text);
+  }
+
+  .prose li + li {
+    margin-top: 0.35rem;
   }
 
   .prose ul,
@@ -44,4 +59,4 @@
     color: inherit;
     padding: 0;
   }
-  </style>
+</style>

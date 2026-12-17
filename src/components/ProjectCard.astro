@@ -1,31 +1,46 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { contentSlug, formatPeriod } from "../lib/content";
 
 interface Props {
   project: CollectionEntry<"projects">;
 }
 
 const { project } = Astro.props;
-const formattedDate = project.data.date.toLocaleDateString("en-US", {
-  month: "short",
-  year: "numeric"
-});
+const formattedPeriod = formatPeriod(project.data.date, project.data.endDate);
 ---
 
 <article class="entry-row">
   <h3>
-    <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+    <a href={`/projects/${contentSlug(project.id)}/`}>{project.data.title}</a>
   </h3>
   <p class="entry-summary">{project.data.summary}</p>
   <p class="entry-meta">
-    <span>{formattedDate}</span>
-    {project.data.featured && <span> • featured</span>}
+    <span>{formattedPeriod}</span>
     <span> • {project.data.tech.join(", ")}</span>
   </p>
-  <p class="entry-links">
-    {project.data.github && (
-      <a href={project.data.github} target="_blank" rel="noreferrer">github</a>
-    )}
-    {project.data.demo && <a href={project.data.demo} target="_blank" rel="noreferrer">demo</a>}
-  </p>
+  {(project.data.github || project.data.demo) && (
+    <p class="entry-links">
+      {project.data.github && (
+        <a
+          href={project.data.github}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.data.title} source on GitHub`}
+        >
+          GitHub
+        </a>
+      )}
+      {project.data.demo && (
+        <a
+          href={project.data.demo}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.data.title} live demo`}
+        >
+          Demo
+        </a>
+      )}
+    </p>
+  )}
 </article>

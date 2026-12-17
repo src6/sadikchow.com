@@ -1,0 +1,14 @@
+/resume /contact/ 301
+/resume/ /contact/ 301
+/projects/equidock-diff /projects/kiral/ 301
+/projects/equidock-diff/ /projects/kiral/ 301
+/projects/equidock-diff.md /projects/kiral/ 301
+/projects/equidock-diff.md/ /projects/kiral/ 301
+/projects/vector-database.md /projects/vector-database/ 301
+/projects/vector-database.md/ /projects/vector-database/ 301
+/projects/firewall-configurator.md /projects/firewall-configurator/ 301
+/projects/firewall-configurator.md/ /projects/firewall-configurator/ 301
+/projects/glove-news-classifier.md /projects/glove-news-classifier/ 301
+/projects/glove-news-classifier.md/ /projects/glove-news-classifier/ 301
+/blog /notes/ 301
+/blog/* /notes/ 301

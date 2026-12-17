@@ -1,6 +1,6 @@
 ---
 title: "GloVe News Classifier"
-summary: "A Java news classification project using GloVe embeddings and article parsing utilities for text categorization."
+summary: "A Java news classification project using GloVe embeddings and article parsing utilities for text categorisation."
 tech: ["Java", "Maven", "GloVe", "NLP"]
 date: 2025-02-01
 featured: false

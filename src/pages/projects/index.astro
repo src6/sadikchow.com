@@ -7,16 +7,37 @@ import ProjectCard from "../../components/ProjectCard.astro";
 const projects = (await getCollection("projects")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+const featuredProjects = projects.filter((project) => project.data.featured);
+const otherProjects = projects.filter((project) => !project.data.featured);
 ---
 
-<MainLayout title="Projects" description="Selected projects with context, decisions, and outcomes.">
-  <section class="section">
-    <SectionHeader
-      title="Projects"
-      intro="Problem, approach, outcome, and links for each project."
-    />
-    <div class="row-list">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
+<MainLayout title="Projects" description="Selected projects with context, decisions and outcomes.">
+  <section class="hero-block section">
+    <p class="eyebrow">Selected work</p>
+    <h1>Projects</h1>
+    <p class="page-intro">
+      Selected projects with approach, scope and source.
+    </p>
   </section>
+
+  {featuredProjects.length > 0 && (
+    <section class="section">
+      <SectionHeader title="Featured projects" />
+      <div class="row-list">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  )}
+
+  {otherProjects.length > 0 && (
+    <section class="section">
+      <SectionHeader
+        title="Other projects"
+        intro="Earlier coursework and tooling."
+      />
+      <div class="row-list">
+        {otherProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  )}
 </MainLayout>

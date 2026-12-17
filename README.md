@@ -1,10 +1,10 @@
 # sadikchow.com
 
-Personal website built with Astro and Markdown, optimized for:
+Personal website built with Astro and Markdown, focused on:
 
-- internship and new-grad search
-- project storytelling with measurable outcomes
-- lightweight technical writing
+- concise project write-ups with verifiable results
+- a lightweight professional profile
+- occasional technical notes
 
 ## Tech
 
@@ -29,8 +29,9 @@ pnpm preview
 ## Content editing
 
 - Add projects in `src/content/projects/*.md`
-- Add posts in `src/content/notes/*.md`
-- Resume placeholder page is at `src/pages/resume.astro`
+- Add posts in `src/content/notes/*.md` when ready to publish notes
+- Resume is intentionally not published on this site
+- Project and note URLs strip the `.md` extension from content filenames
 
 If removed content still appears in local dev, clear Astro caches and restart:
 
@@ -61,7 +62,6 @@ After first successful deployment, map your custom domain in:
 ## Personalization checklist
 
 - Update identity and links in `src/data/site.ts`
-- Replace sample project entries in `src/content/projects/`
-- Replace sample note entries in `src/content/notes/`
-- Publish your resume by updating `src/pages/resume.astro` and adding a file in `public/` when ready
-- Optional: replace social image at `public/social-card.svg`
+- Edit project content in `src/content/projects/`
+- Add note entries in `src/content/notes/` when ready to publish
+- Social preview image is `public/social-card.png` (source: `public/social-card.svg`)

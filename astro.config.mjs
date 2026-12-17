@@ -3,9 +3,10 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://sadikchow.com",
-  redirects: {
-    "/blog": "/notes",
-    "/blog/:slug": "/notes/:slug"
-  },
-  integrations: [sitemap()]
+  integrations: [
+    sitemap({
+      // Keep the reserved empty Notes index out of search results until posts exist.
+      filter: (page) => !page.endsWith("/notes/")
+    })
+  ]
 });

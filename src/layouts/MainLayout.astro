@@ -7,12 +7,14 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
 const pageDescription = description || siteConfig.description;
 const canonical = new URL(Astro.url.pathname, siteConfig.url).toString();
+const socialImage = new URL("/social-card.png", siteConfig.url).toString();
 ---
 
 <!doctype html>
@@ -20,18 +22,26 @@ const canonical = new URL(Astro.url.pathname, siteConfig.url).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="/social-card.svg" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sadikur Chowdhury — Computer Science graduate" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content="/social-card.svg" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Sadikur Chowdhury — Computer Science graduate" />
     <script is:inline>
       const normalizeTheme = (value) => {
         if (value === "kanagawa-dragon") return "dragon-dark";
@@ -52,10 +62,11 @@ const canonical = new URL(Astro.url.pathname, siteConfig.url).toString();
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <Nav />
-    <main>
+    <main id="main-content">
       <slot />
-      <Footer />
     </main>
+    <Footer />
   </body>
 </html>

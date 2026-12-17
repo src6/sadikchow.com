@@ -1,9 +1,8 @@
 export const siteConfig = {
   name: "Sadikur Chowdhury",
-  shortName: "Sadik",
-  title: "Projects and personal notes",
+  title: "Software & Systems Engineering",
   description:
-    "Portfolio and notes hub for Sadikur Chowdhury (Sadik), sharing recent engineering work, life updates, ideas, and whatever seems worth writing down.",
+    "Portfolio of Sadikur Chowdhury (Sadik), a Birmingham-based Computer Science graduate working across systems programming, search infrastructure and applied machine learning.",
   url: "https://sadikchow.com",
   email: "hello@sadikchow.com",
   github: "https://github.com/src6",
@@ -12,8 +11,6 @@ export const siteConfig = {
 
 export const navigation = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/notes", label: "Notes" },
-  { href: "/resume", label: "Resume" },
-  { href: "/contact", label: "Contact" }
+  { href: "/projects/", label: "Projects" },
+  { href: "/contact/", label: "Contact" }
 ];

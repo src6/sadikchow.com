@@ -3,6 +3,9 @@ import { navigation, siteConfig } from "../data/site";
 import DisplayControls from "./DisplayControls.astro";
 
 const pathname = Astro.url.pathname;
+const normalizePath = (value: string) =>
+  value.length > 1 ? value.replace(/\/+$/, "") : "/";
+const currentPath = normalizePath(pathname);
 ---
 
 <header class="nav-wrap">
@@ -15,13 +18,25 @@ const pathname = Astro.url.pathname;
   <nav aria-label="Primary">
     <ul>
       {
-        navigation.map((item) => (
-          <li>
-            <a class={pathname === item.href ? "active" : ""} href={item.href}>
-              {item.label}
-            </a>
-          </li>
-        ))
+        navigation.map((item) => {
+          const itemPath = normalizePath(item.href);
+          const isCurrent = currentPath === itemPath;
+          const isActive =
+            itemPath === "/"
+              ? currentPath === "/"
+              : isCurrent || currentPath.startsWith(`${itemPath}/`);
+          return (
+            <li>
+              <a
+                class={isActive ? "active" : ""}
+                href={item.href}
+                aria-current={isCurrent ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </nav>

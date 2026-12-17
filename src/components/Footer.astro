@@ -4,16 +4,19 @@ import { siteConfig } from "../data/site";
 
 <footer>
   <p>
-    Built with Astro + Markdown. Contact:
-    <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+    Birmingham, UK ·
+    <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> ·
+    <a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a> ·
+    <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
   </p>
   <p class="small">© {new Date().getFullYear()} {siteConfig.name}.</p>
 </footer>
 
 <style>
   footer {
-    margin-top: 1.8rem;
-    padding-top: 0.7rem;
+    width: min(var(--max), 92vw);
+    margin: 0 auto;
+    padding: 0.7rem 0 2.5rem;
     border-top: 1px solid var(--line);
   }
 
@@ -24,5 +27,11 @@ import { siteConfig } from "../data/site";
   .small {
     margin-top: 0.2rem;
     font-size: 0.82rem;
+  }
+
+  @media (max-width: 760px) {
+    footer {
+      width: min(var(--max), 94vw);
+    }
   }
 </style>

@@ -17,6 +17,7 @@ const projects = defineCollection({
     summary: z.string(),
     tech: z.array(z.string()),
     date: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
     featured: z.boolean().default(false),
     github: z.string().url().optional(),
     demo: z.string().url().optional()

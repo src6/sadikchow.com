@@ -19,4 +19,4 @@ I implemented a networked firewall configurator in C with separate client and se
 
 - Built a low-level configuration workflow with explicit client-server request handling.
 - Added automation hooks for repeatable testing and verification.
-- Improved maintainability with a straightforward build and execution pipeline.
+- Packaged the build and execution workflow with a Makefile and shell test harness.

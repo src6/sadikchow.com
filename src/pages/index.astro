@@ -15,36 +15,36 @@ const featuredProjects = (await getCollection("projects"))
 const recentPosts = (await getPublishedNotes()).slice(0, 2);
 ---
 
-<MainLayout title="Home" description={siteConfig.description}>
+<MainLayout title={siteConfig.title} description={siteConfig.description}>
   <section class="hero-block section">
-    <p class="eyebrow">Software + writing</p>
-    <h1>Projects and notes</h1>
+    <p class="eyebrow">Computer Science graduate</p>
+    <h1>Software &amp; systems</h1>
     <p class="page-intro">
-      A running collection of what I am building, learning, and thinking through.
+      First-Class graduate from the University of Birmingham, working across systems programming, search infrastructure and applied machine learning. Available for graduate software and systems engineering roles from January 2027.
     </p>
   </section>
 
   <section class="section">
     <SectionHeader
-      title="Featured Projects"
-      intro="A quick look at work that combines product thinking, systems depth, and measurable outcomes."
+      title="Featured projects"
+      intro="Selected work with approach, scope and source."
     />
     <div class="row-list">
       {featuredProjects.map((project) => <ProjectCard project={project} />)}
     </div>
-    <p class="section-tail-link"><a href="/projects">All projects</a></p>
+    <p class="section-tail-link"><a href="/projects/">All projects</a></p>
   </section>
 
   {recentPosts.length > 0 && (
     <section class="section">
       <SectionHeader
-        title="Latest Notes"
-        intro="Recent thoughts, builds, findings, and whatever feels interesting enough to write down."
+        title="Latest notes"
+        intro="Recent notes on systems and software."
       />
       <div class="row-list">
         {recentPosts.map((post) => <NoteCard post={post} />)}
       </div>
-      <p class="section-tail-link"><a href="/notes">All notes</a></p>
+      <p class="section-tail-link"><a href="/notes/">All notes</a></p>
     </section>
   )}
 </MainLayout>
